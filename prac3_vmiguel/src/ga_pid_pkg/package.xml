@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>ga_pid_pkg</name>
+  <version>0.1.0</version>
+  <description>Ajuste de un PID mediante algoritmo genético usando el servicio /serv/sim_pid</description>
+  <maintainer email="tu_correo@alumnos.upm.es">Tu nombre</maintainer>
+  <license>Apache-2.0</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>msgs_control</exec_depend>
+  <exec_depend>ga_interfaces</exec_depend>
+  <exec_depend>sim_pkg</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

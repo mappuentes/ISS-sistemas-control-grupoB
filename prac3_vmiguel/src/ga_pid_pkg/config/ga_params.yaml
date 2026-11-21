@@ -1,0 +1,24 @@
+# Parámetros del nodo ga_pid_node (se cargan desde el launcher)
+ga_pid_node:
+  ros__parameters:
+    service_name: /serv/sim_pid
+    run_topic: /ga/run          # topic para lanzar el genético (GaConfig)
+    result_topic: /ga/result    # topic donde se publica el resultado (GaResult)
+    run_on_start: true          # ejecutar una vez al arrancar con estos valores
+    population_size: 100
+    generations: 60
+    mutation_rate: 0.1
+    crossover_rate: 0.6
+    tournament_size: 4
+    elitism: 2
+    seed: 42
+    # Rangos de búsqueda [min, max]. OJO: en sim_pkg "ki" es el tiempo integral Ti
+    # (I += Kp*T/Ki*e) y "kd" el tiempo derivativo Td. Rangos fijados con una
+    # exploración de 6000 controladores aleatorios: los buenos están en
+    # Kp 0.2-0.6, Ki 0.05-0.13, Kd < 0.004. Ki >= 0.01 evita la zona inestable.
+    kp_range: [0.0, 1.0]
+    ki_range: [0.01, 1.0]
+    kd_range: [0.0, 0.01]
+    # Pesos del fitness (índices normalizados a ~0..1) en orden: ts, d, overshoot, ess
+    weights: [1.0, 0.1, 1.0, 1.0]
+    call_timeout: 10.0

@@ -1,0 +1,8 @@
+build/
+install/
+log/
+zips/
+*.zip
+*.txt
+.git/
+**/__pycache__/

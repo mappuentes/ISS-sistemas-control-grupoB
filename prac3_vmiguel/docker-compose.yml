@@ -1,0 +1,25 @@
+x-ros-common: &ros-common
+  build: .
+  image: ${DOCKERHUB_USER:-local}/ga-pid-ros2:${TAG:-latest}
+  network_mode: host
+  ipc: host   # necesario para la memoria compartida de DDS entre contenedores
+  environment:
+    - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-0}
+    - ROS_LOCALHOST_ONLY=${ROS_LOCALHOST_ONLY:-0}
+
+services:
+  simulator:
+    <<: *ros-common
+    container_name: sim_pid
+    command: ros2 run sim_pkg simulator
+    restart: unless-stopped
+
+  ga:
+    <<: *ros-common
+    container_name: ga_pid
+    command: >
+      ros2 run ga_pid_pkg ga_node --ros-args
+      --params-file /ros2_ws/install/ga_pid_pkg/share/ga_pid_pkg/config/ga_params.yaml
+      --log-level ${LOG_LEVEL:-info}
+    depends_on:
+      - simulator
