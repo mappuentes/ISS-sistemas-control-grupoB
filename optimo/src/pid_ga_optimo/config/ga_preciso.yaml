@@ -1,0 +1,6 @@
+# Perfil preciso: el presupuesto de Miguel (población 100, 60 generaciones,
+# ~6000 simulaciones). El más robusto entre semillas.
+ga_pid_node:
+  ros__parameters:
+    population_size: 100
+    generations: 60

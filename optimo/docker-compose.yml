@@ -1,0 +1,26 @@
+x-ros-common: &ros-common
+  build: .
+  image: ${DOCKERHUB_USER:-local}/pid-ga-optimo:${TAG:-latest}
+  network_mode: host
+  ipc: host   # necesario para la memoria compartida de DDS entre contenedores
+  environment:
+    - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-0}
+    - ROS_LOCALHOST_ONLY=${ROS_LOCALHOST_ONLY:-0}
+
+services:
+  simulator:
+    <<: *ros-common
+    container_name: sim_pid
+    command: ros2 run sim_pkg simulator
+    restart: unless-stopped
+
+  ga:
+    <<: *ros-common
+    container_name: ga_pid_optimo
+    # PROFILE: ga_params | ga_rapido | ga_preciso
+    command: >
+      ros2 run pid_ga_optimo ga_node --ros-args
+      --params-file /ros2_ws/install/pid_ga_optimo/share/pid_ga_optimo/config/${PROFILE:-ga_params}.yaml
+      --log-level ${LOG_LEVEL:-info}
+    depends_on:
+      - simulator

@@ -1,0 +1,41 @@
+# Perfil por defecto (equilibrado): ~2000 simulaciones.
+# Los perfiles ga_rapido.yaml y ga_preciso.yaml solo cambian algunos valores;
+# lo que no aparece en un perfil toma el valor por defecto del nodo (igual que aquí).
+ga_pid_node:
+  ros__parameters:
+    service_name: /serv/sim_pid
+    run_topic: /ga/run            # topic para lanzar el AG (GaConfig)
+    result_topic: /ga/result      # topic donde se publica el resultado (GaResult)
+    run_on_start: true            # ejecutar una vez al arrancar con estos valores
+    exit_after_run: false         # true: el nodo termina tras la primera ejecución
+    history_csv: ga_history.csv   # '' para no guardar el histórico
+
+    # --- Algoritmo genético (mutación, cruce y patience se pueden cambiar en marcha)
+    population_size: 50
+    generations: 40
+    elitism: 2
+    tournament_size: 3
+    crossover_prob: 0.9
+    blx_alpha: 0.3
+    mutation_prob: 0.3
+    mutation_sigma: 0.15          # fracción del rango de cada gen
+    patience: 0                   # 0 = sin parada temprana
+    seed: 42
+
+    # Rangos [min, max]. OJO: en sim_pkg ki es el tiempo integral Ti y kd el tiempo
+    # derivativo Td (no ganancias). ki = 0 desactiva la integral, por eso min > 0.
+    kp_range: [0.01, 2.0]
+    ki_range: [0.001, 0.5]
+    kd_range: [0.0, 0.05]
+
+    # Individuos sembrados en la población inicial (kp, ki, kd seguidos)
+    seed_population: true
+    initial_individuals: [0.5, 0.008, 0.0, 0.42188, 0.015, 0.002]
+
+    # Pesos del fitness: overshoot, ess, ts, d
+    weights: [1.0, 2.0, 1.0, 0.5]
+
+    # --- Comunicación con el simulador
+    max_in_flight: 5              # peticiones simultáneas (<= 10, profundidad de la QoS)
+    request_timeout: 2.0          # s antes de reenviar una petición
+    max_retries: 3
